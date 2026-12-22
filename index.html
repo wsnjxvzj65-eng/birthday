@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нашри 19.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;500;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F8F6; --ink:#12303A; --muted:#51707A; --pulse:#E5383B;
+  --console:#0F2A33; --console-text:#C9F0E3; --line:#B9D3CB;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans",system-ui,sans-serif;font-size:18px;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:0 20px 80px}
+section{padding:56px 0 0}
+h1,h2{font-weight:800;line-height:1.15;margin:0}
+h2{font-size:1.5rem;margin-bottom:20px}
+
+.hero{padding-top:48px}
+.ecg{width:100%;height:auto;display:block}
+.ecg path{fill:none;stroke:var(--pulse);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero h1{font-size:clamp(2rem,7.5vw,3.4rem);margin-top:8px}
+.hero p{color:var(--muted);margin:16px 0 0;max-width:48ch}
+.big19{font-family:Unbounded,sans-serif;font-weight:800;color:var(--pulse)}
+
+.term{background:var(--console);color:var(--console-text);border-radius:6px;padding:20px 22px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85rem;line-height:1.75;overflow-x:auto}
+.term div{white-space:nowrap}
+.term .dim{color:#6E9A93}
+.term .hash{color:#F2C94C}
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--console-text);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.card{border:2px solid var(--ink);border-radius:4px;background:#fff}
+.card-head{background:var(--ink);color:#fff;padding:12px 18px;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.card dl{margin:0;display:grid;grid-template-columns:minmax(120px,1fr) 2fr}
+.card dt,.card dd{margin:0;padding:12px 18px;border-top:1px solid var(--line)}
+.card dt{color:var(--muted)}
+.card dd{font-weight:500}
+.card .stamp{color:var(--pulse);font-weight:700}
+
+.rx{border-left:6px solid var(--pulse);background:#fff;padding:24px 22px;border-radius:0 4px 4px 0}
+.rx-sign{font-family:Unbounded,sans-serif;font-weight:800;font-size:2.6rem;color:var(--pulse);line-height:1;margin:0 0 12px}
+.rx ol{margin:0;padding-left:1.3em}
+.rx li{margin:0 0 14px}
+.rx li b{display:block}
+.rx li span{color:var(--muted);font-size:.95rem}
+.rx[hidden]{display:none}
+.rx:not([hidden]){animation:unfold .5s ease-out}
+@keyframes unfold{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+button{font:inherit;font-weight:700;background:var(--pulse);color:#fff;border:0;border-radius:4px;padding:16px 26px;cursor:pointer;margin-bottom:24px}
+button:hover{background:#c92d30}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+footer{padding-top:48px;color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:.85rem}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+@media (max-width:520px){
+  body{font-size:17px}
+  .card dl{grid-template-columns:1fr}
+  .card dt{padding-bottom:0}
+  .card dd{border-top:0;padding-top:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ecg path{animation:none;stroke-dashoffset:0}
+  .cursor{animation:none}
+  .rx:not([hidden]){animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero">
+  <svg class="ecg" viewBox="0 0 760 120" role="img" aria-label="Кардиограмма, набз муқаррӣ">
+    <path d="M0 70 H150 L170 70 L185 30 L205 108 L222 12 L240 70 H330 L345 62 L362 70 H470 L490 70 L505 30 L525 108 L542 12 L560 70 H760"/>
+  </svg>
+  <h1>Зодрӯзат муборак, <span data-name>Саида</span>!</h1>
+  <p>Ту ба <span class="big19">19</span>-солагӣ расидӣ. Набз муқаррӣ, имтиҳонҳо тарсонанда нестанд, ва бародарат, ки барномасоз аст, барои ту нашри махсус омода кардааст.</p>
+</section>
+
+<section>
+  <h2>Таърихи тағйирот</h2>
+  <div class="term" aria-label="Рӯйхати коммитҳо">
+    <div><span class="dim">$</span> git log --author="Hayot"</div>
+    <div><span class="hash">a1b2c3d</span> ислоҳ: синну сол 18 → 19</div>
+    <div><span class="hash">7e8f9a0</span> имконияти нав: як сол ба дипломи табиб наздиктар</div>
+    <div><span class="hash">4c5d6e7</span> беҳсозӣ: тарси имтиҳонҳо камтар</div>
+    <div><span class="hash">9f0a1b2</span> хато бартараф шуд: «анатомияро ҳеҷ ба ёд надорам»</div>
+    <div><span class="dim">$</span> git push origin saida-19.0 <span class="cursor"></span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Корти бемор</h2>
+  <div class="card">
+    <div class="card-head"><span data-name>Саида</span><span>19 сола</span></div>
+    <dl>
+      <dt>Ихтисос</dt><dd>Табиби оянда, сатҳ: меафзояд</dd>
+      <dt>Ташхис</dt><dd>Зебоии шадиди аз ҳад зиёд, музмин</dd>
+      <dt>Аломатҳо</dt><dd>Ҳисси ҳазл, матонат, ишқи қаҳва дар соати 7-и субҳ</dd>
+      <dt>Анамнез</dt><dd>Беҳтарин хоҳар аз рӯзи таваллуд</dd>
+      <dt>Пешгӯӣ</dt><dd class="stamp">Мусбат. Ҷони бисёриро наҷот медиҳад</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <h2>Дорунома барои соли нави ҳаёт</h2>
+  <button id="rxBtn" type="button">Дорунома навис</button>
+  <div class="rx" id="rx" hidden>
+    <p class="rx-sign">Rp.</p>
+    <ol>
+      <li><b>Шодӣ, 3 маротиба дар як рӯз</b><span>Новобаста аз ғизо ва ҷадвали дарсҳо истеъмол шавад.</span></li>
+      <li><b>Хоб, на камтар аз 8 соат</b><span>Ҳатто дар вақти имтиҳонҳо. Бародарат иҷозат медиҳад.</span></li>
+      <li><b>Боварӣ ба худ, бе маҳдудияти миқдор</b><span>Аз меъёр зиёд шудан имконнопазир аст.</span></li>
+      <li><b>Орзуҳои амалшуда, дар тӯли тамоми сол</b><span>Таъсири иловагӣ: хушбахтӣ ва ифтихори наздикон.</span></li>
+    </ol>
+    <p><i>Дорунома якумрӣ эътибор дорад. Бародарат навишт, мӯҳри муҳаббат гузошта шудааст. ❤️</i></p>
+  </div>
+</section>
+
+<footer>// бо муҳаббат сохта шудааст. Зодрӯзат муборак!</footer>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+// Агар лозим шавад, номро дар ин ҷо иваз кунед
+const NAME = "Саида";
+document.querySelectorAll("[data-name]").forEach(el => el.textContent = NAME);
+
+const btn = document.getElementById("rxBtn");
+const rx = document.getElementById("rx");
+const cv = document.getElementById("fx");
+const ctx = cv.getContext("2d");
+let parts = [], running = false;
+
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", size); size();
+
+function burst(){
+  const colors = ["#E5383B","#12303A","#7FC8B2","#F2C94C"];
+  for (let i = 0; i < 90; i++){
+    parts.push({
+      x: innerWidth/2, y: innerHeight*0.55,
+      vx: (Math.random()-0.5)*14, vy: -Math.random()*14-4,
+      r: Math.random()*7+5, rot: Math.random()*6, vr: (Math.random()-0.5)*0.3,
+      c: colors[i % colors.length], plus: i % 2 === 0, life: 140
+    });
+  }
+  if (!running){ running = true; requestAnimationFrame(tick); }
+}
+function tick(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts = parts.filter(p => p.life-- > 0);
+  parts.forEach(p => {
+    p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+    ctx.fillStyle = p.c; ctx.globalAlpha = Math.min(1, p.life/40);
+    if (p.plus){ ctx.fillRect(-p.r/2,-p.r/6,p.r,p.r/3); ctx.fillRect(-p.r/6,-p.r/2,p.r/3,p.r); }
+    else { ctx.beginPath(); ctx.arc(0,0,p.r/2,0,7); ctx.fill(); }
+    ctx.restore();
+  });
+  if (parts.length) requestAnimationFrame(tick); else running = false;
+}
+
+btn.addEventListener("click", () => {
+  rx.hidden = false;
+  btn.textContent = "Боз як бор навис";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) burst();
+});
+</script>
+</body>
+</html>
